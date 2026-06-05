@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Python Programozás</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand text-warning fw-bold" href="#"><i class="bi bi-terminal-fill me-2"></i>Python 10.A</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Egyszerű adattípusok</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-menu-item dropdown-item" href="#int">int (Egész)</a></li>
+                            <li><a class="dropdown-menu-item dropdown-item" href="#float">float (Tizedes)</a></li>
+                            <li><a class="dropdown-menu-item dropdown-item" href="#str">str (Szöveg)</a></li>
+                            <li><a class="dropdown-menu-item dropdown-item" href="#bool">bool (Logikai)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Összetett adattípusok</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-menu-item dropdown-item" href="#list">list (Lista)</a></li>
+                            <li><a class="dropdown-menu-item dropdown-item" href="#tuple">tuple</a></li>
+                            <li><a class="dropdown-menu-item dropdown-item" href="#dict">dict (Szótár)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#elagazas">Elágazás</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Ciklusok</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-menu-item dropdown-item" href="#for">for ciklus</a></li>
+                            <li><a class="dropdown-menu-item dropdown-item" href="#while">while ciklus</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#fuggveny">Saját függvény</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Fájlkezelés</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-menu-item dropdown-item" href="#olvasas">Olvasás (r)</a></li>
+                            <li><a class="dropdown-menu-item dropdown-item" href="#iras">Írás (w / a)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#kivetel">Kivételkezelés</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="btn btn-outline-warning btn-sm" onclick="toggleMode()">
+                            <i class="bi bi-brightness-high-fill"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-dark text-white text-center py-5 shadow-sm hero-section">
+        <div class="container py-5 mt-4">
+            <h1 class="display-3 fw-bold text-warning">Python programozási nyelv</h1>
+            <p class="lead text-light opacity-75">Strukturált összefoglaló az IKT projektmunka alapjaihoz</p>
+        </div>
+    </header>
+
+    <main class="container my-5 pt-3">
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2 mb-4 text-secondary"><i class="bi bi-grid-3x3-gap me-2"></i>Adattípusok áttekintése</h2>
+            <div class="row g-4">
+                <div class="col-md-6" id="int">
+                    <div class="card h-100 border-0 shadow-sm custom-card">
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-primary">Egyszerű adattípusok</h5>
+                            <ul class="list-group list-group-flush my-3">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span><strong>int</strong> - Egész számok</span>
+                                    <span class="badge bg-primary rounded-pill">pl. 42</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center" id="float">
+                                    <span><strong>float</strong> - Tizedes számok</span>
+                                    <span class="badge bg-primary rounded-pill">pl. 3.14</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center" id="str">
+                                    <span><strong>str</strong> - Karakterláncok</span>
+                                    <span class="badge bg-primary rounded-pill">pl. "Szia"</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center" id="bool">
+                                    <span><strong>bool</strong> - Logikai értékek</span>
+                                    <span class="badge bg-primary rounded-pill">True / False</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" id="list">
+                    <div class="card h-100 border-0 shadow-sm custom-card">
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-success">Összetett adattípusok</h5>
+                            <ul class="list-group list-group-flush my-3">
+                                <li class="list-group-item" id="tuple">
+                                    <strong>list:</strong> Módosítható, indexelt sorozat. 
+                                    <code class="d-block bg-light p-2 rounded mt-1 text-dark">[1, 2, 3]</code>
+                                </li>
+                                <li class="list-group-item" id="dict">
+                                    <strong>tuple:</strong> Módosíthatatlan, indexelt struktúra.
+                                    <code class="d-block bg-light p-2 rounded mt-1 text-dark">(10, 20)</code>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>dict:</strong> Kulcs-érték párokból álló gyűjtemény.
+                                    <code class="d-block bg-light p-2 rounded mt-1 text-dark">{"nev": "Anna"}</code>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="elagazas" class="mb-5 pt-4">
+            <h2 class="border-bottom pb-2 mb-4 text-secondary"><i class="bi bi-signpost-split me-2"></i>Vezérlési szerkezetek</h2>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="p-4 bg-white border rounded shadow-sm custom-box h-100">
+                        <h4 class="fw-bold text-dark">Elágazás (if-elif-else)</h4>
+                        <p class="text-muted small">Feltételes logikai elágazások megvalósítása.</p>
+                        <div class="position-relative">
+                            <pre class="bg-dark text-warning p-3 rounded shadow-inner"><code>szam = 10
+if szam > 0:
+    print("Pozitív")
+elif szam == 0:
+    print("Nulla")
+else:
+    print("Negatív")</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" id="for">
+                    <div class="p-4 bg-white border rounded shadow-sm custom-box h-100" id="while">
+                        <h4 class="fw-bold text-dark">Ciklusok (for & while)</h4>
+                        <p class="text-muted small">Ismétlődő folyamatok és iterációk kezelése.</p>
+                        <pre class="bg-dark text-warning p-3 rounded shadow-inner mb-3"><code>for i in range(3):
+    print(i)</code></pre>
+                        <pre class="bg-dark text-warning p-3 rounded shadow-inner"><code>szamlalo = 0
+while szamlalo < 3:
+    print(szamlalo)
+    szamlalo += 1</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fuggveny" class="mb-5 pt-4">
+            <h2 class="border-bottom pb-2 mb-4 text-secondary"><i class="bi bi-cpu me-2"></i>Alprogramok</h2>
+            <div class="p-4 bg-white border rounded shadow-sm custom-box">
+                <h4 class="fw-bold text-dark mb-3">Saját függvény készítése</h4>
+                <p class="text-muted">Kódrészletek újrafelhasználása paraméterekkel és visszatérési értékkel.</p>

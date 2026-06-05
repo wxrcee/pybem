@@ -1,0 +1,61 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333333;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #1e1e2f 0%, #0f0f1a 100%) !important;
+}
+
+.custom-card, .custom-box, .custom-table {
+    transition: all 0.3s ease;
+}
+
+.custom-card:hover, .custom-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+pre {
+    border-left: 4px solid #ffc107;
+    overflow-x: auto;
+}
+
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode .bg-light, body.dark-mode .custom-box, body.dark-mode .custom-card, body.dark-mode .custom-table {
+    background-color: #1e1e1e !important;
+    border-color: #333333 !important;
+}
+
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h4, body.dark-mode h5, body.dark-mode .text-dark {
+    color: #ffffff !important;
+}
+
+body.dark-mode .list-group-item {
+    background-color: #1e1e1e !important;
+    color: #b0b0b0 !important;
+    border-color: #333333 !important;
+}
+
+body.dark-mode .text-muted {
+    color: #a0a0a0 !important;
+}
+
+body.dark-mode table {
+    color: #ffffff !important;
+}
+
+body.dark-mode .table-striped>tbody>tr:nth-of-type(odd)>* {
+    --bs-table-bg-type: #252525 !important;
+    color: #ffffff !important;
+}
